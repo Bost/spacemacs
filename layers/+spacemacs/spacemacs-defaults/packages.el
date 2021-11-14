@@ -331,6 +331,22 @@
       :off-message "Line numbers disabled."
       :evil-leader "tnv")
 
+    (spacemacs|add-cycle line-number-types
+      '(spacemacs/toggle-relative-line-numbers-on
+        spacemacs/toggle-absolute-line-numbers-on
+        spacemacs/toggle-visual-line-numbers-on
+        spacemacs/toggle-visual-line-numbers-off)
+      :documentation "Cycle through different line number types.")
+
+    (spacemacs|define-transient-state line-number-types
+      :title "Line number types Transient State"
+      :doc "\n[_n_/_<right>_] next"
+      :bindings
+      ("n" spacemacs/cycle-line-number-types)
+      ("<right>" spacemacs/cycle-line-number-types))
+    (spacemacs/set-leader-keys "tnn"
+      'spacemacs/line-number-types-transient-state/spacemacs/cycle-line-number-types)
+
     ;; it's ok to add an advice before the function is defined, and we must
     ;; add this advice before calling `global-display-line-numbers-mode'
     (define-advice display-line-numbers--turn-on (:before-while (&rest _) spacemacs//enable-line-numbers)
